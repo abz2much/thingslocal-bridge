@@ -10,7 +10,9 @@ your own. A Mac can do the pairing step: see [Pairing from a Mac](#pairing-from-
 - A valid TLS certificate for the broker hostname, with its private key and
   intermediate chain. RapidSSL was tested, through `RapidSSL TLS RSA CA G1` to
   `DigiCert Global Root G2`, with an RSA 2048-bit key. The tested cooktop rejected a
-  self-signed certificate. Other issuers, roots and key types are untested.
+  self-signed certificate. The chain must end at `DigiCert Global Root G2`, the only
+  root built into Samsung's public device SDK. Let's Encrypt does not chain to it, so
+  its certificates will not work. Other issuers and key types are untested.
 - A local DNS override from that name to the endpoint's reserved LAN IP. Nothing
   needs to be public, and no port needs forwarding. One hostname and certificate
   serve every compatible appliance.
@@ -132,8 +134,8 @@ DNS out through DHCP. Then run:
 
 The check covers the hostname, the certificate chain, the key match, expiry, the
 exact private DNS answer and TCP reachability of the endpoint. It rejects any extra
-IPv6 (AAAA) record, because the endpoint is IPv4 only. It trusts DigiCert Global
-Root G2. Another trust bundle needs explicit configuration and its own device test.
+IPv6 (AAAA) record, because the endpoint is IPv4 only. A certificate that does not
+chain to DigiCert Global Root G2 fails here, and `pair` and the bridge refuse it too.
 
 ## 6. Pair an appliance
 

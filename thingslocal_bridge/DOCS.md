@@ -9,8 +9,9 @@ The original MQTT implementation is included unmodified. See
 Follow the [first-installation guide](https://github.com/abz2much/thingslocal-bridge#first-installation)
 before pairing any appliance. Each owner needs their own domain, compatible TLS
 certificate, local DNS override, verified appliance identities and reserved IPs.
-RapidSSL through DigiCert Global Root G2 was tested. The endpoint can remain
-entirely on your local network.
+The certificate chain must end at DigiCert Global Root G2, so Let's Encrypt will
+not work. RapidSSL was tested. The endpoint can remain entirely on your local
+network.
 
 Set `workspace` to your private exported runtime directory (default:
 `/share/thingslocal`). It contains the runtime `config.json`, `server.crt`,

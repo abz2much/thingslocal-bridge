@@ -9,12 +9,15 @@ import subprocess
 
 def verify_certificate(config):
     broker = config['broker']; cert = Path(broker['certificate']); key = Path(broker['private_key'])
-    root = broker.get('trusted_ca') or str(files('thingslocal').joinpath('data/DigiCertGlobalRootG2.pem'))
+    root = str(files('thingslocal').joinpath('data/DigiCertGlobalRootG2.pem'))
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.load_cert_chain(cert, key)
-    subprocess.run(['openssl', 'verify', '-no-CApath', '-no-CAstore', '-CAfile', root,
-                    '-purpose', 'sslserver', '-verify_hostname', broker['hostname'],
-                    '-untrusted', str(cert), str(cert)], check=True, capture_output=True)
+    verified = subprocess.run(['openssl', 'verify', '-no-CApath', '-no-CAstore', '-CAfile', root,
+                               '-purpose', 'sslserver', '-verify_hostname', broker['hostname'],
+                               '-untrusted', str(cert), str(cert)], capture_output=True)
+    if verified.returncode:
+        raise ValueError('The broker certificate must be in date, match the hostname and chain to '
+                         'DigiCert Global Root G2, the root the appliances trust')
     result = subprocess.run(['openssl', 'x509', '-in', str(cert), '-noout', '-enddate'],
                             check=True, capture_output=True, text=True)
     expiry = datetime.strptime(result.stdout.strip().split('=', 1)[1],

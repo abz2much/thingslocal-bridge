@@ -13,6 +13,10 @@
   dishwasher's next report. Plain MQTT topics and a "Control result" diagnostic
   are published alongside the Home Assistant entities.
 - Proven on one DW60A8050FS/EF (14 November 2026). Other models are unconfirmed.
+- The broker certificate must chain to DigiCert Global Root G2, the root the
+  appliances trust. The `trusted_ca` setting, which let `check` and `pair` accept
+  another root, is removed. `check`, `pair` and the bridge refuse any other
+  certificate, and the error lists what it needs.
 - A logo, shown in the README and as the Home Assistant app icon.
 - Documentation updated, including what was and was not proven on real hardware.
 

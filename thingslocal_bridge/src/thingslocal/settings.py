@@ -119,7 +119,7 @@ def runtime_config(config):
     """Never send Samsung login tokens, EasySetup keys or Wi-Fi passwords to HA."""
     result = {'installation_id': config['installation_id'], 'timezone': config.get('timezone', 'UTC')}
     result['broker'] = {key: config['broker'][key] for key in (
-        'hostname', 'lan_ip', 'listen_host', 'port', 'certificate', 'private_key', 'trusted_ca') if key in config['broker']}
+        'hostname', 'lan_ip', 'listen_host', 'port', 'certificate', 'private_key') if key in config['broker']}
     result['mqtt'] = {key: config['mqtt'][key] for key in (
         'host', 'port', 'username', 'password', 'namespace') if key in config['mqtt']}
     result['devices'] = []
