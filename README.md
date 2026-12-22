@@ -44,8 +44,8 @@ Full detail is in [docs/hardware-validation.md](docs/hardware-validation.md).
 ## What you need
 
 - A domain name you own, and a valid TLS certificate for a hostname on it. The
-  appliance rejects self-signed certificates. RapidSSL through DigiCert Global Root
-  G2 was tested.
+  appliance rejects self-signed certificates. The chain must end at DigiCert Global
+  Root G2, so Let's Encrypt will not work. RapidSSL was tested.
 - Local DNS that points that hostname at the bridge's LAN IP. Nothing is exposed to
   the Internet.
 - Home Assistant OS with an MQTT broker.

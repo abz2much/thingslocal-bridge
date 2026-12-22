@@ -93,9 +93,6 @@ def export_runtime(workspace, config, output, target_workspace):
     for option, filename in (('certificate', 'server.crt'), ('private_key', 'server.key')):
         shutil.copyfile(config['broker'][option], output / filename); (output / filename).chmod(0o600)
         exported['broker'][option] = str(Path(target_workspace) / filename)
-    if config['broker'].get('trusted_ca'):
-        shutil.copyfile(config['broker']['trusted_ca'], output / 'trusted-ca.pem'); (output / 'trusted-ca.pem').chmod(0o600)
-        exported['broker']['trusted_ca'] = str(Path(target_workspace) / 'trusted-ca.pem')
     atomic_json(output / 'config.json', exported)
     return {'exported': True, 'target_workspace': target_workspace, 'device_count': len(config['devices']),
             'wifi_and_samsung_credentials_included': False, 'registry_included': False}
