@@ -14,9 +14,10 @@ dropdown and a result diagnostic. Selecting a program does not start a wash.
 
 You need your own domain and valid TLS certificate for the endpoint hostname.
 **The chain must end at DigiCert Global Root G2, so Let's Encrypt will not work.**
-RapidSSL was tested. Local DNS can keep the endpoint entirely inside your home network, without public hosting
-or Internet port forwarding. Each appliance needs its own verified identity and
-reserved LAN IP. One endpoint/certificate is shared by compatible appliances.
+RapidSSL was tested. Local DNS can keep the endpoint entirely inside your home
+network, without public hosting or Internet port forwarding. Each appliance needs
+its own verified identity and reserved LAN IP. One endpoint/certificate is shared
+by compatible appliances.
 
 Use the setup computer CLI and the repository's setup guide (docs/setup.md) to:
 
